@@ -1,0 +1,198 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.metrorush.transit.subwaypuzzle"
+4    android:versionCode="2"
+5    android:versionName="1.1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="26"
+9        android:targetSdkVersion="36" />
+10
+11    <queries>
+11-->[com.google.android.gms:play-services-games-v2:20.1.2] /home/shubham/.gradle/caches/transforms-3/61c775219af0dcdad1604198452fa0d2/transformed/play-services-games-v2-20.1.2/AndroidManifest.xml:7:5-10:15
+12        <package android:name="com.google.android.gms" />
+12-->[com.google.android.gms:play-services-games-v2:20.1.2] /home/shubham/.gradle/caches/transforms-3/61c775219af0dcdad1604198452fa0d2/transformed/play-services-games-v2-20.1.2/AndroidManifest.xml:8:9-58
+12-->[com.google.android.gms:play-services-games-v2:20.1.2] /home/shubham/.gradle/caches/transforms-3/61c775219af0dcdad1604198452fa0d2/transformed/play-services-games-v2-20.1.2/AndroidManifest.xml:8:18-55
+13        <package android:name="com.android.vending" />
+13-->[com.google.android.gms:play-services-games-v2:20.1.2] /home/shubham/.gradle/caches/transforms-3/61c775219af0dcdad1604198452fa0d2/transformed/play-services-games-v2-20.1.2/AndroidManifest.xml:9:9-55
+13-->[com.google.android.gms:play-services-games-v2:20.1.2] /home/shubham/.gradle/caches/transforms-3/61c775219af0dcdad1604198452fa0d2/transformed/play-services-games-v2-20.1.2/AndroidManifest.xml:9:18-52
+14    </queries>
+15
+16    <permission
+16-->[androidx.core:core:1.12.0] /home/shubham/.gradle/caches/transforms-3/7bea8d59be241ff316216cc67a3e1f36/transformed/core-1.12.0/AndroidManifest.xml:22:5-24:47
+17        android:name="com.metrorush.transit.subwaypuzzle.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+17-->[androidx.core:core:1.12.0] /home/shubham/.gradle/caches/transforms-3/7bea8d59be241ff316216cc67a3e1f36/transformed/core-1.12.0/AndroidManifest.xml:23:9-81
+18        android:protectionLevel="signature" />
+18-->[androidx.core:core:1.12.0] /home/shubham/.gradle/caches/transforms-3/7bea8d59be241ff316216cc67a3e1f36/transformed/core-1.12.0/AndroidManifest.xml:24:9-44
+19
+20    <uses-permission android:name="com.metrorush.transit.subwaypuzzle.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+20-->[androidx.core:core:1.12.0] /home/shubham/.gradle/caches/transforms-3/7bea8d59be241ff316216cc67a3e1f36/transformed/core-1.12.0/AndroidManifest.xml:26:5-97
+20-->[androidx.core:core:1.12.0] /home/shubham/.gradle/caches/transforms-3/7bea8d59be241ff316216cc67a3e1f36/transformed/core-1.12.0/AndroidManifest.xml:26:22-94
+21
+22    <application
+22-->/home/shubham/Desktop/MetroRushAndroidGame/app/src/main/AndroidManifest.xml:4:5-25:19
+23        android:allowBackup="true"
+23-->/home/shubham/Desktop/MetroRushAndroidGame/app/src/main/AndroidManifest.xml:5:9-35
+24        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+24-->[androidx.core:core:1.12.0] /home/shubham/.gradle/caches/transforms-3/7bea8d59be241ff316216cc67a3e1f36/transformed/core-1.12.0/AndroidManifest.xml:28:18-86
+25        android:dataExtractionRules="@xml/data_extraction_rules"
+25-->/home/shubham/Desktop/MetroRushAndroidGame/app/src/main/AndroidManifest.xml:7:9-65
+26        android:extractNativeLibs="false"
+27        android:fullBackupContent="@xml/backup_rules"
+27-->/home/shubham/Desktop/MetroRushAndroidGame/app/src/main/AndroidManifest.xml:6:9-54
+28        android:icon="@mipmap/ic_launcher"
+28-->/home/shubham/Desktop/MetroRushAndroidGame/app/src/main/AndroidManifest.xml:8:9-43
+29        android:label="@string/app_name"
+29-->/home/shubham/Desktop/MetroRushAndroidGame/app/src/main/AndroidManifest.xml:9:9-41
+30        android:roundIcon="@mipmap/ic_launcher_round"
+30-->/home/shubham/Desktop/MetroRushAndroidGame/app/src/main/AndroidManifest.xml:10:9-54
+31        android:supportsRtl="true"
+31-->/home/shubham/Desktop/MetroRushAndroidGame/app/src/main/AndroidManifest.xml:11:9-35
+32        android:theme="@style/Theme.MetroRush" >
+32-->/home/shubham/Desktop/MetroRushAndroidGame/app/src/main/AndroidManifest.xml:12:9-47
+33        <meta-data
+33-->/home/shubham/Desktop/MetroRushAndroidGame/app/src/main/AndroidManifest.xml:13:9-15:64
+34            android:name="com.google.android.gms.games.APP_ID"
+34-->/home/shubham/Desktop/MetroRushAndroidGame/app/src/main/AndroidManifest.xml:14:13-63
+35            android:value="@string/game_services_project_id" />
+35-->/home/shubham/Desktop/MetroRushAndroidGame/app/src/main/AndroidManifest.xml:15:13-61
+36
+37        <activity
+37-->/home/shubham/Desktop/MetroRushAndroidGame/app/src/main/AndroidManifest.xml:16:9-24:20
+38            android:name="com.metrorush.game.MainActivity"
+38-->/home/shubham/Desktop/MetroRushAndroidGame/app/src/main/AndroidManifest.xml:17:13-41
+39            android:exported="true"
+39-->/home/shubham/Desktop/MetroRushAndroidGame/app/src/main/AndroidManifest.xml:18:13-36
+40            android:theme="@style/Theme.MetroRush" >
+40-->/home/shubham/Desktop/MetroRushAndroidGame/app/src/main/AndroidManifest.xml:19:13-51
+41            <intent-filter>
+41-->/home/shubham/Desktop/MetroRushAndroidGame/app/src/main/AndroidManifest.xml:20:13-23:29
+42                <action android:name="android.intent.action.MAIN" />
+42-->/home/shubham/Desktop/MetroRushAndroidGame/app/src/main/AndroidManifest.xml:21:17-69
+42-->/home/shubham/Desktop/MetroRushAndroidGame/app/src/main/AndroidManifest.xml:21:25-66
+43
+44                <category android:name="android.intent.category.LAUNCHER" />
+44-->/home/shubham/Desktop/MetroRushAndroidGame/app/src/main/AndroidManifest.xml:22:17-77
+44-->/home/shubham/Desktop/MetroRushAndroidGame/app/src/main/AndroidManifest.xml:22:27-74
+45            </intent-filter>
+46        </activity>
+47
+48        <provider
+48-->[com.google.android.gms:play-services-games-v2:20.1.2] /home/shubham/.gradle/caches/transforms-3/61c775219af0dcdad1604198452fa0d2/transformed/play-services-games-v2-20.1.2/AndroidManifest.xml:13:9-17:38
+49            android:name="com.google.android.gms.games.provider.PlayGamesInitProvider"
+49-->[com.google.android.gms:play-services-games-v2:20.1.2] /home/shubham/.gradle/caches/transforms-3/61c775219af0dcdad1604198452fa0d2/transformed/play-services-games-v2-20.1.2/AndroidManifest.xml:14:13-87
+50            android:authorities="com.metrorush.transit.subwaypuzzle.playgamesinitprovider"
+50-->[com.google.android.gms:play-services-games-v2:20.1.2] /home/shubham/.gradle/caches/transforms-3/61c775219af0dcdad1604198452fa0d2/transformed/play-services-games-v2-20.1.2/AndroidManifest.xml:15:13-73
+51            android:exported="false"
+51-->[com.google.android.gms:play-services-games-v2:20.1.2] /home/shubham/.gradle/caches/transforms-3/61c775219af0dcdad1604198452fa0d2/transformed/play-services-games-v2-20.1.2/AndroidManifest.xml:16:13-37
+52            android:initOrder="99" />
+52-->[com.google.android.gms:play-services-games-v2:20.1.2] /home/shubham/.gradle/caches/transforms-3/61c775219af0dcdad1604198452fa0d2/transformed/play-services-games-v2-20.1.2/AndroidManifest.xml:17:13-35
+53
+54        <activity
+54-->[com.google.android.gms:play-services-games-v2:20.1.2] /home/shubham/.gradle/caches/transforms-3/61c775219af0dcdad1604198452fa0d2/transformed/play-services-games-v2-20.1.2/AndroidManifest.xml:19:9-22:62
+55            android:name="com.google.android.gms.games.internal.v2.resolution.GamesResolutionActivity"
+55-->[com.google.android.gms:play-services-games-v2:20.1.2] /home/shubham/.gradle/caches/transforms-3/61c775219af0dcdad1604198452fa0d2/transformed/play-services-games-v2-20.1.2/AndroidManifest.xml:20:13-103
+56            android:exported="false"
+56-->[com.google.android.gms:play-services-games-v2:20.1.2] /home/shubham/.gradle/caches/transforms-3/61c775219af0dcdad1604198452fa0d2/transformed/play-services-games-v2-20.1.2/AndroidManifest.xml:21:13-37
+57            android:theme="@style/Theme.Games.Transparent" />
+57-->[com.google.android.gms:play-services-games-v2:20.1.2] /home/shubham/.gradle/caches/transforms-3/61c775219af0dcdad1604198452fa0d2/transformed/play-services-games-v2-20.1.2/AndroidManifest.xml:22:13-59
+58        <activity
+58-->[com.google.android.gms:play-services-games-v2:20.1.2] /home/shubham/.gradle/caches/transforms-3/61c775219af0dcdad1604198452fa0d2/transformed/play-services-games-v2-20.1.2/AndroidManifest.xml:23:9-26:62
+59            android:name="com.google.android.gms.games.internal.v2.appshortcuts.PlayGamesAppShortcutsActivity"
+59-->[com.google.android.gms:play-services-games-v2:20.1.2] /home/shubham/.gradle/caches/transforms-3/61c775219af0dcdad1604198452fa0d2/transformed/play-services-games-v2-20.1.2/AndroidManifest.xml:24:13-111
+60            android:exported="true"
+60-->[com.google.android.gms:play-services-games-v2:20.1.2] /home/shubham/.gradle/caches/transforms-3/61c775219af0dcdad1604198452fa0d2/transformed/play-services-games-v2-20.1.2/AndroidManifest.xml:25:13-36
+61            android:theme="@style/Theme.Games.Transparent" />
+61-->[com.google.android.gms:play-services-games-v2:20.1.2] /home/shubham/.gradle/caches/transforms-3/61c775219af0dcdad1604198452fa0d2/transformed/play-services-games-v2-20.1.2/AndroidManifest.xml:26:13-59
+62
+63        <meta-data
+63-->[com.google.android.gms:play-services-games-v2:20.1.2] /home/shubham/.gradle/caches/transforms-3/61c775219af0dcdad1604198452fa0d2/transformed/play-services-games-v2-20.1.2/AndroidManifest.xml:28:9-30:62
+64            android:name="com.google.android.gms.games.version"
+64-->[com.google.android.gms:play-services-games-v2:20.1.2] /home/shubham/.gradle/caches/transforms-3/61c775219af0dcdad1604198452fa0d2/transformed/play-services-games-v2-20.1.2/AndroidManifest.xml:29:13-64
+65            android:value="@string/play_games_sdk_version" />
+65-->[com.google.android.gms:play-services-games-v2:20.1.2] /home/shubham/.gradle/caches/transforms-3/61c775219af0dcdad1604198452fa0d2/transformed/play-services-games-v2-20.1.2/AndroidManifest.xml:30:13-59
+66
+67        <activity
+67-->[com.google.android.gms:play-services-base:18.5.0] /home/shubham/.gradle/caches/transforms-3/4bf300df19f8a3e73f0cb9c2fc77ceb8/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:9-173
+68            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+68-->[com.google.android.gms:play-services-base:18.5.0] /home/shubham/.gradle/caches/transforms-3/4bf300df19f8a3e73f0cb9c2fc77ceb8/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:19-85
+69            android:exported="false"
+69-->[com.google.android.gms:play-services-base:18.5.0] /home/shubham/.gradle/caches/transforms-3/4bf300df19f8a3e73f0cb9c2fc77ceb8/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:146-170
+70            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+70-->[com.google.android.gms:play-services-base:18.5.0] /home/shubham/.gradle/caches/transforms-3/4bf300df19f8a3e73f0cb9c2fc77ceb8/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:86-145
+71
+72        <meta-data
+72-->[com.google.android.gms:play-services-basement:18.4.0] /home/shubham/.gradle/caches/transforms-3/f29a2e39e5a3ac10cdf844abb1ab5a25/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:9-122
+73            android:name="com.google.android.gms.version"
+73-->[com.google.android.gms:play-services-basement:18.4.0] /home/shubham/.gradle/caches/transforms-3/f29a2e39e5a3ac10cdf844abb1ab5a25/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:20-65
+74            android:value="@integer/google_play_services_version" />
+74-->[com.google.android.gms:play-services-basement:18.4.0] /home/shubham/.gradle/caches/transforms-3/f29a2e39e5a3ac10cdf844abb1ab5a25/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:66-119
+75
+76        <provider
+76-->[androidx.emoji2:emoji2:1.3.0] /home/shubham/.gradle/caches/transforms-3/cf06fb40a47ecc86a121e64d464e3150/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+77            android:name="androidx.startup.InitializationProvider"
+77-->[androidx.emoji2:emoji2:1.3.0] /home/shubham/.gradle/caches/transforms-3/cf06fb40a47ecc86a121e64d464e3150/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
+78            android:authorities="com.metrorush.transit.subwaypuzzle.androidx-startup"
+78-->[androidx.emoji2:emoji2:1.3.0] /home/shubham/.gradle/caches/transforms-3/cf06fb40a47ecc86a121e64d464e3150/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
+79            android:exported="false" >
+79-->[androidx.emoji2:emoji2:1.3.0] /home/shubham/.gradle/caches/transforms-3/cf06fb40a47ecc86a121e64d464e3150/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
+80            <meta-data
+80-->[androidx.emoji2:emoji2:1.3.0] /home/shubham/.gradle/caches/transforms-3/cf06fb40a47ecc86a121e64d464e3150/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+81                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+81-->[androidx.emoji2:emoji2:1.3.0] /home/shubham/.gradle/caches/transforms-3/cf06fb40a47ecc86a121e64d464e3150/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+82                android:value="androidx.startup" />
+82-->[androidx.emoji2:emoji2:1.3.0] /home/shubham/.gradle/caches/transforms-3/cf06fb40a47ecc86a121e64d464e3150/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+83            <meta-data
+83-->[androidx.lifecycle:lifecycle-process:2.7.0] /home/shubham/.gradle/caches/transforms-3/93fd2ccc357830ae772632b17428a8bc/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:29:13-31:52
+84                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+84-->[androidx.lifecycle:lifecycle-process:2.7.0] /home/shubham/.gradle/caches/transforms-3/93fd2ccc357830ae772632b17428a8bc/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:30:17-78
+85                android:value="androidx.startup" />
+85-->[androidx.lifecycle:lifecycle-process:2.7.0] /home/shubham/.gradle/caches/transforms-3/93fd2ccc357830ae772632b17428a8bc/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:31:17-49
+86            <meta-data
+86-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/shubham/.gradle/caches/transforms-3/71975225e024826e214b965511cfd107/transformed/profileinstaller-1.3.0/AndroidManifest.xml:29:13-31:52
+87                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+87-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/shubham/.gradle/caches/transforms-3/71975225e024826e214b965511cfd107/transformed/profileinstaller-1.3.0/AndroidManifest.xml:30:17-85
+88                android:value="androidx.startup" />
+88-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/shubham/.gradle/caches/transforms-3/71975225e024826e214b965511cfd107/transformed/profileinstaller-1.3.0/AndroidManifest.xml:31:17-49
+89        </provider>
+90
+91        <receiver
+91-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/shubham/.gradle/caches/transforms-3/71975225e024826e214b965511cfd107/transformed/profileinstaller-1.3.0/AndroidManifest.xml:34:9-52:20
+92            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+92-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/shubham/.gradle/caches/transforms-3/71975225e024826e214b965511cfd107/transformed/profileinstaller-1.3.0/AndroidManifest.xml:35:13-76
+93            android:directBootAware="false"
+93-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/shubham/.gradle/caches/transforms-3/71975225e024826e214b965511cfd107/transformed/profileinstaller-1.3.0/AndroidManifest.xml:36:13-44
+94            android:enabled="true"
+94-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/shubham/.gradle/caches/transforms-3/71975225e024826e214b965511cfd107/transformed/profileinstaller-1.3.0/AndroidManifest.xml:37:13-35
+95            android:exported="true"
+95-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/shubham/.gradle/caches/transforms-3/71975225e024826e214b965511cfd107/transformed/profileinstaller-1.3.0/AndroidManifest.xml:38:13-36
+96            android:permission="android.permission.DUMP" >
+96-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/shubham/.gradle/caches/transforms-3/71975225e024826e214b965511cfd107/transformed/profileinstaller-1.3.0/AndroidManifest.xml:39:13-57
+97            <intent-filter>
+97-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/shubham/.gradle/caches/transforms-3/71975225e024826e214b965511cfd107/transformed/profileinstaller-1.3.0/AndroidManifest.xml:40:13-42:29
+98                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+98-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/shubham/.gradle/caches/transforms-3/71975225e024826e214b965511cfd107/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:17-91
+98-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/shubham/.gradle/caches/transforms-3/71975225e024826e214b965511cfd107/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:25-88
+99            </intent-filter>
+100            <intent-filter>
+100-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/shubham/.gradle/caches/transforms-3/71975225e024826e214b965511cfd107/transformed/profileinstaller-1.3.0/AndroidManifest.xml:43:13-45:29
+101                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+101-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/shubham/.gradle/caches/transforms-3/71975225e024826e214b965511cfd107/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:17-85
+101-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/shubham/.gradle/caches/transforms-3/71975225e024826e214b965511cfd107/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:25-82
+102            </intent-filter>
+103            <intent-filter>
+103-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/shubham/.gradle/caches/transforms-3/71975225e024826e214b965511cfd107/transformed/profileinstaller-1.3.0/AndroidManifest.xml:46:13-48:29
+104                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+104-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/shubham/.gradle/caches/transforms-3/71975225e024826e214b965511cfd107/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:17-88
+104-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/shubham/.gradle/caches/transforms-3/71975225e024826e214b965511cfd107/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:25-85
+105            </intent-filter>
+106            <intent-filter>
+106-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/shubham/.gradle/caches/transforms-3/71975225e024826e214b965511cfd107/transformed/profileinstaller-1.3.0/AndroidManifest.xml:49:13-51:29
+107                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+107-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/shubham/.gradle/caches/transforms-3/71975225e024826e214b965511cfd107/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:17-95
+107-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/shubham/.gradle/caches/transforms-3/71975225e024826e214b965511cfd107/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:25-92
+108            </intent-filter>
+109        </receiver>
+110    </application>
+111
+112</manifest>

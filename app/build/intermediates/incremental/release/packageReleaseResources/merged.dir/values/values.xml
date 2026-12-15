@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Metro Rush: Line 9</string>
+    <string name="game_services_project_id">000000000000</string>
+    <string name="leaderboard_commuters">leaderboard_top_transit_directors</string>
+    <string name="leaderboard_stars">leaderboard_route_mastery_stars</string>
+    <style name="Theme.MetroRush" parent="android:Theme.Material.Light.NoActionBar"/>
+</resources>

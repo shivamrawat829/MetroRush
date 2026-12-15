@@ -1,0 +1,94 @@
+[
+    {
+        "merged": "com.metrorush.game.app-merged_res-47:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.metrorush.game.app-main-48:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.metrorush.game.app-merged_res-47:/raw_music_ambient.wav.flat",
+        "source": "com.metrorush.game.app-main-48:/raw/music_ambient.wav"
+    },
+    {
+        "merged": "com.metrorush.game.app-merged_res-47:/raw_sfx_tap.wav.flat",
+        "source": "com.metrorush.game.app-main-48:/raw/sfx_tap.wav"
+    },
+    {
+        "merged": "com.metrorush.game.app-merged_res-47:/xml_backup_rules.xml.flat",
+        "source": "com.metrorush.game.app-main-48:/xml/backup_rules.xml"
+    },
+    {
+        "merged": "com.metrorush.game.app-merged_res-47:/raw_sfx_whistle.wav.flat",
+        "source": "com.metrorush.game.app-main-48:/raw/sfx_whistle.wav"
+    },
+    {
+        "merged": "com.metrorush.game.app-merged_res-47:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.metrorush.game.app-main-48:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.metrorush.game.app-merged_res-47:/mipmap-xxhdpi_ic_launcher_round.png.flat",
+        "source": "com.metrorush.game.app-main-48:/mipmap-xxhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.metrorush.game.app-merged_res-47:/mipmap-mdpi_ic_launcher.png.flat",
+        "source": "com.metrorush.game.app-main-48:/mipmap-mdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.metrorush.game.app-merged_res-47:/mipmap-hdpi_ic_launcher.png.flat",
+        "source": "com.metrorush.game.app-main-48:/mipmap-hdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.metrorush.game.app-merged_res-47:/raw_sfx_click.wav.flat",
+        "source": "com.metrorush.game.app-main-48:/raw/sfx_click.wav"
+    },
+    {
+        "merged": "com.metrorush.game.app-merged_res-47:/raw_sfx_victory.wav.flat",
+        "source": "com.metrorush.game.app-main-48:/raw/sfx_victory.wav"
+    },
+    {
+        "merged": "com.metrorush.game.app-merged_res-47:/mipmap-hdpi_ic_launcher_round.png.flat",
+        "source": "com.metrorush.game.app-main-48:/mipmap-hdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.metrorush.game.app-merged_res-47:/mipmap-xxxhdpi_ic_launcher_round.png.flat",
+        "source": "com.metrorush.game.app-main-48:/mipmap-xxxhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.metrorush.game.app-merged_res-47:/mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "com.metrorush.game.app-main-48:/mipmap-xhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.metrorush.game.app-merged_res-47:/raw_sfx_booster.wav.flat",
+        "source": "com.metrorush.game.app-main-48:/raw/sfx_booster.wav"
+    },
+    {
+        "merged": "com.metrorush.game.app-merged_res-47:/mipmap-mdpi_ic_launcher_round.png.flat",
+        "source": "com.metrorush.game.app-main-48:/mipmap-mdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.metrorush.game.app-merged_res-47:/mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "com.metrorush.game.app-main-48:/mipmap-xxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.metrorush.game.app-merged_res-47:/raw_sfx_connect.wav.flat",
+        "source": "com.metrorush.game.app-main-48:/raw/sfx_connect.wav"
+    },
+    {
+        "merged": "com.metrorush.game.app-merged_res-47:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "com.metrorush.game.app-main-48:/mipmap-xxxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.metrorush.game.app-merged_res-47:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.metrorush.game.app-main-48:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.metrorush.game.app-merged_res-47:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.metrorush.game.app-main-48:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.metrorush.game.app-merged_res-47:/xml_data_extraction_rules.xml.flat",
+        "source": "com.metrorush.game.app-main-48:/xml/data_extraction_rules.xml"
+    },
+    {
+        "merged": "com.metrorush.game.app-merged_res-47:/mipmap-xhdpi_ic_launcher_round.png.flat",
+        "source": "com.metrorush.game.app-main-48:/mipmap-xhdpi/ic_launcher_round.png"
+    }
+]
