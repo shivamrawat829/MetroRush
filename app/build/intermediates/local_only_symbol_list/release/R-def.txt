@@ -11,6 +11,8 @@ raw sfx_connect
 raw sfx_tap
 raw sfx_victory
 raw sfx_whistle
+string admob_app_id
+string admob_interstitial_video_ad_unit_id
 string app_name
 string game_services_project_id
 string leaderboard_commuters

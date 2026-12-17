@@ -11,8 +11,8 @@ android {
         applicationId = "com.metrorush.transit.subwaypuzzle"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 7
+        versionName = "1.2.2"
         vectorDrawables {
             useSupportLibrary = true
         }
@@ -51,6 +51,7 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0")
     implementation("com.google.android.gms:play-services-games-v2:20.1.2")
+    implementation("com.google.android.gms:play-services-ads:23.0.0")
 
     testImplementation("junit:junit:4.13.2")
 }

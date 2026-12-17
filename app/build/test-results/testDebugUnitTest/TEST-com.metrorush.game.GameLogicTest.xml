@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.metrorush.game.GameLogicTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-16T08:28:37" hostname="shubham-Precision-7730" time="0.158">
+  <properties/>
+  <testcase name="testProgressionBeyondLevel21" classname="com.metrorush.game.GameLogicTest" time="0.041"/>
+  <testcase name="testGameViewModelWinCondition" classname="com.metrorush.game.GameLogicTest" time="0.026"/>
+  <testcase name="testTightMoveBalancingAcrossAllLevels" classname="com.metrorush.game.GameLogicTest" time="0.018"/>
+  <testcase name="testSolutionAnimationAndInstantClearFeatures" classname="com.metrorush.game.GameLogicTest" time="0.037"/>
+  <testcase name="testAllLevelsIntegrityAndTargetRotations" classname="com.metrorush.game.GameLogicTest" time="0.009"/>
+  <testcase name="testGameViewModelLifecycle" classname="com.metrorush.game.GameLogicTest" time="0.001"/>
+  <testcase name="testLevel9TargetRotations" classname="com.metrorush.game.GameLogicTest" time="0.001"/>
+  <testcase name="testTrainPerksAndEquip" classname="com.metrorush.game.GameLogicTest" time="0.018"/>
+  <testcase name="testProgressionUnlocking" classname="com.metrorush.game.GameLogicTest" time="0.001"/>
+  <testcase name="testStationUpgradesAndCoins" classname="com.metrorush.game.GameLogicTest" time="0.001"/>
+  <testcase name="testLines24And25WindingRoutesAndCrossovers" classname="com.metrorush.game.GameLogicTest" time="0.002"/>
+  <system-out><![CDATA[Level 7: maxMoves=22, movesNeeded=18, quotaBlue=8, quotaOrange=8, quotaGreen=8
+Level 8: maxMoves=14, movesNeeded=10, quotaBlue=8, quotaOrange=8, quotaGreen=8
+Level 9: maxMoves=16, movesNeeded=12, quotaBlue=8, quotaOrange=8, quotaGreen=8
+Level 10: maxMoves=20, movesNeeded=16, quotaBlue=8, quotaOrange=8, quotaGreen=8
+Level 11: maxMoves=15, movesNeeded=11, quotaBlue=8, quotaOrange=8, quotaGreen=8
+Level 12: maxMoves=15, movesNeeded=11, quotaBlue=8, quotaOrange=8, quotaGreen=8
+Level 13: maxMoves=17, movesNeeded=13, quotaBlue=8, quotaOrange=8, quotaGreen=8
+Level 14: maxMoves=15, movesNeeded=11, quotaBlue=8, quotaOrange=8, quotaGreen=8
+Level 15: maxMoves=15, movesNeeded=11, quotaBlue=8, quotaOrange=8, quotaGreen=8
+Level 16: maxMoves=15, movesNeeded=11, quotaBlue=8, quotaOrange=8, quotaGreen=8
+Level 9 with targetRot: Blue=true, Orange=true, Green=true
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

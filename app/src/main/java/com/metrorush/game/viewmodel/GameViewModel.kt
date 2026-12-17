@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -43,20 +44,41 @@ class GameViewModel : ViewModel() {
     var isTimerActive = mutableStateOf(false)
     private var timerJob: Job? = null
 
+    var isAutoSolving = mutableStateOf(false)
+        private set
+    private var autoSolveJob: Job? = null
+
+    var stationBonusMoves = mutableIntStateOf(0)
+        private set
+    var trainBonusMoves = mutableIntStateOf(0)
+        private set
+    var boostersUsedInMatch = mutableIntStateOf(0)
+        private set
+
+    fun canUseBoosterQuota(): Boolean = boostersUsedInMatch.intValue < GamePreferences.MAX_BOOSTERS_PER_MATCH
+
     fun loadLevel(levelId: Int) {
+        boostersUsedInMatch.intValue = 0
         val level = LevelDatabase.getLevel(levelId)
         currentLevel.value = level
-        val stationBonusMoves = GamePreferences.getStartingBonusMoves()
-        val trainBonusMoves = GamePreferences.getTrainBonusMoves(level.quotaBlue, level.quotaOrange, level.quotaGreen)
-        remainingMoves.value = level.maxMoves + stationBonusMoves + trainBonusMoves
+        val stationMoves = GamePreferences.getStartingBonusMoves()
+        val trainMoves = GamePreferences.getTrainBonusMoves()
+        stationBonusMoves.intValue = stationMoves
+        trainBonusMoves.intValue = trainMoves
+
+        remainingMoves.value = level.maxMoves + stationMoves + trainMoves
         isVictory.value = false
         isGameOver.value = false
+        isAutoSolving.value = false
         isSwapModeActive.value = false
         firstSwapCoord.value = null
 
+        autoSolveJob?.cancel()
         timerJob?.cancel()
-        if (level.timeLimitSeconds > 0) {
-            remainingTimeSeconds.intValue = level.timeLimitSeconds
+        val timeBonus = GamePreferences.getTrainTimeBonus() + GamePreferences.getClockBonusTime()
+        val totalTime = if (level.timeLimitSeconds > 0) level.timeLimitSeconds + timeBonus else 0
+        if (totalTime > 0) {
+            remainingTimeSeconds.intValue = totalTime
             isTimerActive.value = true
             timerJob = viewModelScope.launch {
                 while (remainingTimeSeconds.intValue > 0 && !isVictory.value && !isGameOver.value) {
@@ -83,7 +105,7 @@ class GameViewModel : ViewModel() {
     }
 
     fun onTileClicked(x: Int, y: Int) {
-        if (isVictory.value || isGameOver.value) return
+        if (isVictory.value || isGameOver.value || isAutoSolving.value) return
         val tile = gridState.value[x][y] ?: return
 
         if (isSwapModeActive.value) {
@@ -112,23 +134,113 @@ class GameViewModel : ViewModel() {
         }
     }
 
-    fun toggleSwapMode() {
+    fun toggleSwapMode(): Boolean {
+        if (isSwapModeActive.value) {
+            MetroAudioManager.playTap()
+            isSwapModeActive.value = false
+            firstSwapCoord.value = null
+            return true
+        }
+        if (!canUseBoosterQuota()) return false
+        if (!GamePreferences.canAffordSwapBooster()) return false
         MetroAudioManager.playTap()
-        isSwapModeActive.value = !isSwapModeActive.value
+        isSwapModeActive.value = true
         firstSwapCoord.value = null
+        return true
     }
 
-    fun addMoves(count: Int) {
+    fun addMoves(count: Int): Boolean {
+        if (!canUseBoosterQuota()) return false
+        if (!GamePreferences.payForMovesBooster()) return false
+        boostersUsedInMatch.intValue += 1
         MetroAudioManager.playBooster()
         remainingMoves.value += count
         if (isGameOver.value && remainingMoves.value > 0) {
             isGameOver.value = false
         }
+        return true
     }
 
-    fun useExpressBooster() {
-        if (isVictory.value || isGameOver.value) return
+    fun solveLevelWithAnimation(
+        delayPerStepMs: Long = 220L,
+        scope: CoroutineScope = viewModelScope,
+        onComplete: () -> Unit = {}
+    ): Job? {
+        if (isAutoSolving.value || isVictory.value) return null
+        val level = currentLevel.value ?: return null
+
+        isGameOver.value = false
+        isAutoSolving.value = true
+        isSwapModeActive.value = false
+        firstSwapCoord.value = null
+        timerJob?.cancel()
+        isTimerActive.value = false
+
+        autoSolveJob?.cancel()
+        val job = scope.launch {
+            for (y in 0 until level.gridHeight) {
+                for (x in 0 until level.gridWidth) {
+                    var tile = gridState.value[x][y] ?: continue
+                    if (tile.kind == TileKind.StationDepot || tile.kind == TileKind.StationFlag || tile.kind == TileKind.Obstacle) continue
+
+                    val targetNorm = (((tile.targetRot % 360) + 360) % 360)
+
+                    val clicksNeeded = when (tile.kind) {
+                        TileKind.Cross -> 0
+                        TileKind.Straight -> {
+                            val curNorm = (((tile.initialRot % 360) + 360) % 360)
+                            if ((curNorm % 180) == (targetNorm % 180)) 0 else 1
+                        }
+                        else -> {
+                            val curNorm = (((tile.initialRot % 360) + 360) % 360)
+                            (((targetNorm - curNorm) % 360) + 360) % 360 / 90
+                        }
+                    }
+
+                    for (c in 0 until clicksNeeded) {
+                        tile = tile.copy(initialRot = tile.initialRot + 90)
+                        val newGrid = gridState.value.map { it.clone() }.toTypedArray()
+                        newGrid[x][y] = tile
+                        gridState.value = newGrid
+                        MetroAudioManager.playClick()
+                        checkWinCondition(playAudio = false)
+                        delay(delayPerStepMs)
+                    }
+                }
+            }
+
+            isAutoSolving.value = false
+            checkWinCondition(playAudio = true)
+            onComplete()
+        }
+        autoSolveJob = job
+        return job
+    }
+
+    fun instantCompleteLevel() {
         val level = currentLevel.value ?: return
+        autoSolveJob?.cancel()
+        timerJob?.cancel()
+        isTimerActive.value = false
+        isAutoSolving.value = false
+        isGameOver.value = false
+
+        val newGrid = gridState.value.map { it.clone() }.toTypedArray()
+        for (x in 0 until level.gridWidth) {
+            for (y in 0 until level.gridHeight) {
+                val t = newGrid[x][y] ?: continue
+                newGrid[x][y] = t.copy(initialRot = t.targetRot)
+            }
+        }
+        gridState.value = newGrid
+        checkWinCondition(playAudio = true)
+    }
+
+    fun useExpressBooster(): Boolean {
+        if (isVictory.value || isGameOver.value) return false
+        val level = currentLevel.value ?: return false
+        if (!canUseBoosterQuota()) return false
+        if (!GamePreferences.canAffordExpressBooster()) return false
         val grid = gridState.value
 
         // Find a tile that needs rotating to match targetRot
@@ -150,15 +262,18 @@ class GameViewModel : ViewModel() {
                 }
 
                 if (!isAlreadyCorrect) {
+                    if (!GamePreferences.payForExpressBooster()) return false
+                    boostersUsedInMatch.intValue += 1
                     MetroAudioManager.playBooster()
                     val newGrid = grid.map { it.clone() }.toTypedArray()
                     newGrid[x][y] = tile.copy(initialRot = tile.targetRot)
                     gridState.value = newGrid
                     checkWinCondition(playAudio = true)
-                    return
+                    return true
                 }
             }
         }
+        return false
     }
 
     fun getTileRouteColor(x: Int, y: Int): Color? {
@@ -216,6 +331,17 @@ class GameViewModel : ViewModel() {
                 return
             }
 
+            if (!canUseBoosterQuota()) {
+                isSwapModeActive.value = false
+                firstSwapCoord.value = null
+                return
+            }
+            if (!GamePreferences.payForSwapBooster()) {
+                isSwapModeActive.value = false
+                firstSwapCoord.value = null
+                return
+            }
+            boostersUsedInMatch.intValue += 1
             MetroAudioManager.playBooster()
 
             // Swap two tiles
@@ -297,6 +423,7 @@ class GameViewModel : ViewModel() {
 
     override fun onCleared() {
         super.onCleared()
+        autoSolveJob?.cancel()
         timerJob?.cancel()
     }
 }

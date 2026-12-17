@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Metro Rush: Line 9</string>
-    <string name="game_services_project_id">000000000000</string>
-    <string name="leaderboard_commuters">leaderboard_top_transit_directors</string>
-    <string name="leaderboard_stars">leaderboard_route_mastery_stars</string>
+    <string name="admob_app_id">ca-app-pub-9352257827041167~6949476053</string>
+    <string name="admob_interstitial_video_ad_unit_id">ca-app-pub-9352257827041167/5351800846</string>
+    <string name="app_name">Metro Rush</string>
+    <string name="game_services_project_id">229237807803</string>
+    <string name="leaderboard_commuters">CgkIu7WN_dUGEAIQAQ</string>
+    <string name="leaderboard_stars">CgkIu7WN_dUGEAIQAg</string>
     <style name="Theme.MetroRush" parent="android:Theme.Material.Light.NoActionBar"/>
 </resources>

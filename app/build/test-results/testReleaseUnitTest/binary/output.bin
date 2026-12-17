@@ -1,0 +1,55 @@
+OLevel 7: maxMoves=22, movesNeeded=18, quotaBlue=8, quotaOrange=8, quotaGreen=8
+OLevel 8: maxMoves=14, movesNeeded=10, quotaBlue=8, quotaOrange=8, quotaGreen=8
+OLevel 9: maxMoves=16, movesNeeded=12, quotaBlue=8, quotaOrange=8, quotaGreen=8
+PLevel 10: maxMoves=20, movesNeeded=16, quotaBlue=8, quotaOrange=8, quotaGreen=8
+PLevel 11: maxMoves=15, movesNeeded=11, quotaBlue=8, quotaOrange=8, quotaGreen=8
+PLevel 12: maxMoves=15, movesNeeded=11, quotaBlue=8, quotaOrange=8, quotaGreen=8
+PLevel 13: maxMoves=17, movesNeeded=13, quotaBlue=8, quotaOrange=8, quotaGreen=8
+PLevel 14: maxMoves=15, movesNeeded=11, quotaBlue=8, quotaOrange=8, quotaGreen=8
+PLevel 15: maxMoves=15, movesNeeded=11, quotaBlue=8, quotaOrange=8, quotaGreen=8
+PLevel 16: maxMoves=15, movesNeeded=11, quotaBlue=8, quotaOrange=8, quotaGreen=8
+;Level 9 with targetRot: Blue=true, Orange=true, Green=true
+CLevel 7 (5x5=25 tiles, timer=0s) colors: Blue=5, Orange=5, Green=3
+CLevel 8 (5x5=25 tiles, timer=0s) colors: Blue=3, Orange=4, Green=4
+CLevel 9 (5x5=25 tiles, timer=0s) colors: Blue=6, Orange=7, Green=3
+DLevel 10 (5x5=25 tiles, timer=0s) colors: Blue=5, Orange=5, Green=4
+DLevel 11 (5x5=25 tiles, timer=0s) colors: Blue=7, Orange=7, Green=3
+DLevel 12 (5x5=25 tiles, timer=0s) colors: Blue=7, Orange=7, Green=3
+DLevel 13 (5x5=25 tiles, timer=0s) colors: Blue=6, Orange=6, Green=7
+DLevel 14 (5x5=25 tiles, timer=0s) colors: Blue=7, Orange=7, Green=3
+DLevel 15 (5x5=25 tiles, timer=0s) colors: Blue=7, Orange=7, Green=3
+DLevel 16 (5x5=25 tiles, timer=0s) colors: Blue=6, Orange=7, Green=3
+DLevel 17 (5x6=30 tiles, timer=0s) colors: Blue=8, Orange=7, Green=3
+DLevel 18 (5x6=30 tiles, timer=0s) colors: Blue=7, Orange=6, Green=2
+DLevel 19 (5x6=30 tiles, timer=0s) colors: Blue=6, Orange=6, Green=4
+DLevel 20 (5x6=30 tiles, timer=0s) colors: Blue=7, Orange=7, Green=4
+DLevel 21 (5x6=30 tiles, timer=0s) colors: Blue=7, Orange=7, Green=4
+DLevel 22 (5x7=35 tiles, timer=0s) colors: Blue=9, Orange=8, Green=3
+DLevel 23 (5x7=35 tiles, timer=0s) colors: Blue=7, Orange=6, Green=2
+DLevel 24 (5x7=35 tiles, timer=0s) colors: Blue=9, Orange=9, Green=5
+DLevel 25 (5x7=35 tiles, timer=0s) colors: Blue=7, Orange=7, Green=6
+DLevel 26 (5x7=35 tiles, timer=0s) colors: Blue=7, Orange=7, Green=4
+FLevel 27 (5x7=35 tiles, timer=75s) colors: Blue=7, Orange=10, Green=9
+ELevel 28 (5x7=35 tiles, timer=70s) colors: Blue=5, Orange=4, Green=7
+FLevel 29 (5x7=35 tiles, timer=65s) colors: Blue=9, Orange=10, Green=7
+FLevel 30 (5x7=35 tiles, timer=60s) colors: Blue=11, Orange=8, Green=7
+FLevel 31 (5x7=35 tiles, timer=55s) colors: Blue=7, Orange=11, Green=9
+GLevel 32 (6x7=42 tiles, timer=60s) colors: Blue=13, Orange=10, Green=8
+FLevel 33 (6x7=42 tiles, timer=55s) colors: Blue=12, Orange=7, Green=8
+GLevel 34 (6x7=42 tiles, timer=50s) colors: Blue=13, Orange=13, Green=6
+FLevel 35 (6x7=42 tiles, timer=45s) colors: Blue=8, Orange=13, Green=9
+HLevel 36 (6x7=42 tiles, timer=40s) colors: Blue=12, Orange=10, Green=12
+FLevel 37 (7x7=49 tiles, timer=0s) colors: Blue=16, Orange=12, Green=9
+GLevel 38 (7x7=49 tiles, timer=0s) colors: Blue=13, Orange=14, Green=11
+FLevel 39 (7x7=49 tiles, timer=0s) colors: Blue=13, Orange=13, Green=6
+FLevel 40 (7x7=49 tiles, timer=0s) colors: Blue=9, Orange=11, Green=11
+FLevel 41 (7x7=49 tiles, timer=0s) colors: Blue=15, Orange=15, Green=7
+GLevel 42 (7x7=49 tiles, timer=75s) colors: Blue=16, Orange=12, Green=7
+GLevel 43 (7x7=49 tiles, timer=70s) colors: Blue=11, Orange=13, Green=8
+GLevel 44 (7x7=49 tiles, timer=65s) colors: Blue=13, Orange=15, Green=7
+FLevel 45 (7x7=49 tiles, timer=60s) colors: Blue=13, Orange=9, Green=7
+GLevel 46 (7x7=49 tiles, timer=50s) colors: Blue=14, Orange=12, Green=6
+GLevel 47 (7x7=49 tiles, timer=50s) colors: Blue=16, Orange=12, Green=6
+GLevel 48 (7x7=49 tiles, timer=45s) colors: Blue=10, Orange=12, Green=8
+GLevel 49 (7x7=49 tiles, timer=40s) colors: Blue=13, Orange=13, Green=6
+GLevel 50 (7x7=49 tiles, timer=35s) colors: Blue=15, Orange=15, Green=7

@@ -62,12 +62,21 @@ class RouteInspectionTest {
             level.tiles.forEach { tile ->
                 grid[tile.x][tile.y] = tile.copy(initialRot = tile.targetRot)
                 if (tile.kind != TileKind.StationDepot && tile.kind != TileKind.StationFlag && tile.kind != TileKind.Obstacle) {
-                    val diff = (((tile.targetRot - tile.initialRot) % 360) + 360) % 360
-                    movesNeeded += (diff / 90)
+                    val tileMoves = when (tile.kind) {
+                        TileKind.Cross -> 0
+                        TileKind.Straight -> {
+                            val c1 = (((tile.targetRot - tile.initialRot) % 360) + 360) % 360 / 90
+                            val c2 = ((((tile.targetRot + 180) - tile.initialRot) % 360) + 360) % 360 / 90
+                            minOf(c1, c2)
+                        }
+                        else -> (((tile.targetRot - tile.initialRot) % 360) + 360) % 360 / 90
+                    }
+                    movesNeeded += tileMoves
                 }
             }
 
             assertTrue("Level $lvl maxMoves (${level.maxMoves}) should be >= movesNeeded ($movesNeeded)", level.maxMoves >= movesNeeded)
+            assertTrue("Level $lvl maxMoves (${level.maxMoves}) should be challenging and tightly balanced (movesNeeded=$movesNeeded)", level.maxMoves <= movesNeeded + 6)
 
             val blueOk = if (level.quotaBlue > 0) Pathfinder.isRouteConnected(grid, level.gridWidth, level.gridHeight, LineColor.Blue) else true
             val orangeOk = if (level.quotaOrange > 0) Pathfinder.isRouteConnected(grid, level.gridWidth, level.gridHeight, LineColor.Orange) else true

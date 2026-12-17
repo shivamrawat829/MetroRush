@@ -26,6 +26,32 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
+      name="com.google.android.gms:play-services-ads:23.0.0@aar"
+      jars="/home/shubham/.gradle/caches/transforms-3/3ac7c718feccbe79f2fa6f1cf1c8b48c/transformed/play-services-ads-23.0.0/jars/classes.jar"
+      resolved="com.google.android.gms:play-services-ads:23.0.0"
+      folder="/home/shubham/.gradle/caches/transforms-3/3ac7c718feccbe79f2fa6f1cf1c8b48c/transformed/play-services-ads-23.0.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.android.gms:play-services-appset:16.0.1@aar"
+      jars="/home/shubham/.gradle/caches/transforms-3/837bd321c16ba1bb83e39f6c16be2c11/transformed/play-services-appset-16.0.1/jars/classes.jar"
+      resolved="com.google.android.gms:play-services-appset:16.0.1"
+      folder="/home/shubham/.gradle/caches/transforms-3/837bd321c16ba1bb83e39f6c16be2c11/transformed/play-services-appset-16.0.1"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
       name="com.google.android.gms:play-services-base:18.5.0@aar"
       jars="/home/shubham/.gradle/caches/transforms-3/4bf300df19f8a3e73f0cb9c2fc77ceb8/transformed/play-services-base-18.5.0/jars/classes.jar"
       resolved="com.google.android.gms:play-services-base:18.5.0"
@@ -43,6 +69,84 @@
       jars="/home/shubham/.gradle/caches/transforms-3/d57f6301333e73b90fb4ce1f8374bb33/transformed/play-services-tasks-18.2.0/jars/classes.jar"
       resolved="com.google.android.gms:play-services-tasks:18.2.0"
       folder="/home/shubham/.gradle/caches/transforms-3/d57f6301333e73b90fb4ce1f8374bb33/transformed/play-services-tasks-18.2.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.android.gms:play-services-ads-lite:23.0.0@aar"
+      jars="/home/shubham/.gradle/caches/transforms-3/1b8f5c1b3f578beeecdd7fe0588cc499/transformed/play-services-ads-lite-23.0.0/jars/classes.jar"
+      resolved="com.google.android.gms:play-services-ads-lite:23.0.0"
+      folder="/home/shubham/.gradle/caches/transforms-3/1b8f5c1b3f578beeecdd7fe0588cc499/transformed/play-services-ads-lite-23.0.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.android.gms:play-services-ads-base:23.0.0@aar"
+      jars="/home/shubham/.gradle/caches/transforms-3/4175038f30bf263de5a8b6ee8bc6a8e4/transformed/play-services-ads-base-23.0.0/jars/classes.jar"
+      resolved="com.google.android.gms:play-services-ads-base:23.0.0"
+      folder="/home/shubham/.gradle/caches/transforms-3/4175038f30bf263de5a8b6ee8bc6a8e4/transformed/play-services-ads-base-23.0.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.android.gms:play-services-ads-identifier:18.0.0@aar"
+      jars="/home/shubham/.gradle/caches/transforms-3/bbf84b02746016652ecd9689eb4adb98/transformed/play-services-ads-identifier-18.0.0/jars/classes.jar"
+      resolved="com.google.android.gms:play-services-ads-identifier:18.0.0"
+      folder="/home/shubham/.gradle/caches/transforms-3/bbf84b02746016652ecd9689eb4adb98/transformed/play-services-ads-identifier-18.0.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.android.gms:play-services-measurement-sdk-api:20.1.2@aar"
+      jars="/home/shubham/.gradle/caches/transforms-3/8a42c4972e23b3404c5ffce134e157ce/transformed/play-services-measurement-sdk-api-20.1.2/jars/classes.jar"
+      resolved="com.google.android.gms:play-services-measurement-sdk-api:20.1.2"
+      folder="/home/shubham/.gradle/caches/transforms-3/8a42c4972e23b3404c5ffce134e157ce/transformed/play-services-measurement-sdk-api-20.1.2"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.android.ump:user-messaging-platform:2.2.0@aar"
+      jars="/home/shubham/.gradle/caches/transforms-3/be6434353a5e2984b589894c6ee94b39/transformed/user-messaging-platform-2.2.0/jars/classes.jar"
+      resolved="com.google.android.ump:user-messaging-platform:2.2.0"
+      folder="/home/shubham/.gradle/caches/transforms-3/be6434353a5e2984b589894c6ee94b39/transformed/user-messaging-platform-2.2.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.android.gms:play-services-measurement-base:20.1.2@aar"
+      jars="/home/shubham/.gradle/caches/transforms-3/3b2fe896049fe997b2503814fd72708b/transformed/play-services-measurement-base-20.1.2/jars/classes.jar"
+      resolved="com.google.android.gms:play-services-measurement-base:20.1.2"
+      folder="/home/shubham/.gradle/caches/transforms-3/3b2fe896049fe997b2503814fd72708b/transformed/play-services-measurement-base-20.1.2"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -117,6 +221,19 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
+      name="androidx.browser:browser:1.4.0@aar"
+      jars="/home/shubham/.gradle/caches/transforms-3/248228598f3eda5d19677a73788d4f4c/transformed/browser-1.4.0/jars/classes.jar"
+      resolved="androidx.browser:browser:1.4.0"
+      folder="/home/shubham/.gradle/caches/transforms-3/248228598f3eda5d19677a73788d4f4c/transformed/browser-1.4.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
       name="androidx.viewpager:viewpager:1.0.0@aar"
       jars="/home/shubham/.gradle/caches/transforms-3/0a664b36a3f78456590c6c2466a96ed0/transformed/viewpager-1.0.0/jars/classes.jar"
       resolved="androidx.viewpager:viewpager:1.0.0"
@@ -160,6 +277,19 @@
       jars="/home/shubham/.gradle/caches/transforms-3/7bea8d59be241ff316216cc67a3e1f36/transformed/core-1.12.0/jars/classes.jar"
       resolved="androidx.core:core:1.12.0"
       folder="/home/shubham/.gradle/caches/transforms-3/7bea8d59be241ff316216cc67a3e1f36/transformed/core-1.12.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.work:work-runtime:2.7.0@aar"
+      jars="/home/shubham/.gradle/caches/transforms-3/c6de9191c893fd941d0fee3c515d7dae/transformed/work-runtime-2.7.0/jars/classes.jar"
+      resolved="androidx.work:work-runtime:2.7.0"
+      folder="/home/shubham/.gradle/caches/transforms-3/c6de9191c893fd941d0fee3c515d7dae/transformed/work-runtime-2.7.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -324,6 +454,32 @@
       jars="/home/shubham/.gradle/caches/transforms-3/ff7739cbc460cc5ace8e50580c0bcf9d/transformed/annotation-experimental-1.4.0/jars/classes.jar"
       resolved="androidx.annotation:annotation-experimental:1.4.0"
       folder="/home/shubham/.gradle/caches/transforms-3/ff7739cbc460cc5ace8e50580c0bcf9d/transformed/annotation-experimental-1.4.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.privacysandbox.ads:ads-adservices-java:1.0.0-beta05@aar"
+      jars="/home/shubham/.gradle/caches/transforms-3/db51dbae1c0c159c3b0b8e36eafb1b36/transformed/ads-adservices-java-1.0.0-beta05/jars/classes.jar"
+      resolved="androidx.privacysandbox.ads:ads-adservices-java:1.0.0-beta05"
+      folder="/home/shubham/.gradle/caches/transforms-3/db51dbae1c0c159c3b0b8e36eafb1b36/transformed/ads-adservices-java-1.0.0-beta05"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.privacysandbox.ads:ads-adservices:1.0.0-beta05@aar"
+      jars="/home/shubham/.gradle/caches/transforms-3/94cb15f29d035539f5a389edb257e524/transformed/ads-adservices-1.0.0-beta05/jars/classes.jar"
+      resolved="androidx.privacysandbox.ads:ads-adservices:1.0.0-beta05"
+      folder="/home/shubham/.gradle/caches/transforms-3/94cb15f29d035539f5a389edb257e524/transformed/ads-adservices-1.0.0-beta05"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -629,6 +785,23 @@
       jars="/home/shubham/.gradle/caches/modules-2/files-2.1/org.jetbrains/annotations/23.0.0/8cc20c07506ec18e0834947b84a864bfc094484e/annotations-23.0.0.jar"
       resolved="org.jetbrains:annotations:23.0.0"/>
   <library
+      name="com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava@jar"
+      jars="/home/shubham/.gradle/caches/modules-2/files-2.1/com.google.guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/b421526c5f297295adef1c886e5246c39d4ac629/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar"
+      resolved="com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava"/>
+  <library
+      name="androidx.startup:startup-runtime:1.1.1@aar"
+      jars="/home/shubham/.gradle/caches/transforms-3/2f9aa2fb6efb57537459a011768a7cad/transformed/startup-runtime-1.1.1/jars/classes.jar"
+      resolved="androidx.startup:startup-runtime:1.1.1"
+      folder="/home/shubham/.gradle/caches/transforms-3/2f9aa2fb6efb57537459a011768a7cad/transformed/startup-runtime-1.1.1"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
       name="androidx.emoji2:emoji2:1.3.0@aar"
       jars="/home/shubham/.gradle/caches/transforms-3/cf06fb40a47ecc86a121e64d464e3150/transformed/emoji2-1.3.0/jars/classes.jar:/home/shubham/.gradle/caches/transforms-3/cf06fb40a47ecc86a121e64d464e3150/transformed/emoji2-1.3.0/jars/libs/repackaged.jar"
       resolved="androidx.emoji2:emoji2:1.3.0"
@@ -646,6 +819,19 @@
       jars="/home/shubham/.gradle/caches/transforms-3/93fd2ccc357830ae772632b17428a8bc/transformed/lifecycle-process-2.7.0/jars/classes.jar"
       resolved="androidx.lifecycle:lifecycle-process:2.7.0"
       folder="/home/shubham/.gradle/caches/transforms-3/93fd2ccc357830ae772632b17428a8bc/transformed/lifecycle-process-2.7.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.lifecycle:lifecycle-service:2.7.0@aar"
+      jars="/home/shubham/.gradle/caches/transforms-3/9f8c8dc17fdb9c72fc932049563a91b8/transformed/lifecycle-service-2.7.0/jars/classes.jar"
+      resolved="androidx.lifecycle:lifecycle-service:2.7.0"
+      folder="/home/shubham/.gradle/caches/transforms-3/9f8c8dc17fdb9c72fc932049563a91b8/transformed/lifecycle-service-2.7.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -698,6 +884,19 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
+      name="androidx.room:room-runtime:2.2.5@aar"
+      jars="/home/shubham/.gradle/caches/transforms-3/add6119c3910916634c384b4c23c60f4/transformed/room-runtime-2.2.5/jars/classes.jar"
+      resolved="androidx.room:room-runtime:2.2.5"
+      folder="/home/shubham/.gradle/caches/transforms-3/add6119c3910916634c384b4c23c60f4/transformed/room-runtime-2.2.5"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
       name="androidx.profileinstaller:profileinstaller:1.3.0@aar"
       jars="/home/shubham/.gradle/caches/transforms-3/71975225e024826e214b965511cfd107/transformed/profileinstaller-1.3.0/jars/classes.jar"
       resolved="androidx.profileinstaller:profileinstaller:1.3.0"
@@ -715,19 +914,6 @@
       jars="/home/shubham/.gradle/caches/modules-2/files-2.1/androidx.concurrent/concurrent-futures/1.1.0/50b7fb98350d5f42a4e49704b03278542293ba48/concurrent-futures-1.1.0.jar"
       resolved="androidx.concurrent:concurrent-futures:1.1.0"/>
   <library
-      name="androidx.startup:startup-runtime:1.1.1@aar"
-      jars="/home/shubham/.gradle/caches/transforms-3/2f9aa2fb6efb57537459a011768a7cad/transformed/startup-runtime-1.1.1/jars/classes.jar"
-      resolved="androidx.startup:startup-runtime:1.1.1"
-      folder="/home/shubham/.gradle/caches/transforms-3/2f9aa2fb6efb57537459a011768a7cad/transformed/startup-runtime-1.1.1"
-      manifest="AndroidManifest.xml"
-      resFolder="res"
-      assetsFolder="assets"
-      lintJar="lint.jar"
-      publicResources="public.txt"
-      symbolFile="R.txt"
-      externalAnnotations="annotations.zip"
-      proguardRules="proguard.txt"/>
-  <library
       name="androidx.tracing:tracing:1.0.0@aar"
       jars="/home/shubham/.gradle/caches/transforms-3/2bb5d9125fb27f6282d35143e204f12a/transformed/tracing-1.0.0/jars/classes.jar"
       resolved="androidx.tracing:tracing:1.0.0"
@@ -741,7 +927,57 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
-      name="com.google.guava:listenablefuture:1.0@jar"
-      jars="/home/shubham/.gradle/caches/modules-2/files-2.1/com.google.guava/listenablefuture/1.0/c949a840a6acbc5268d088e47b04177bf90b3cad/listenablefuture-1.0.jar"
-      resolved="com.google.guava:listenablefuture:1.0"/>
+      name="androidx.sqlite:sqlite-framework:2.1.0@aar"
+      jars="/home/shubham/.gradle/caches/transforms-3/e3dce7e9e95986576aadc65dbea7ae6c/transformed/sqlite-framework-2.1.0/jars/classes.jar"
+      resolved="androidx.sqlite:sqlite-framework:2.1.0"
+      folder="/home/shubham/.gradle/caches/transforms-3/e3dce7e9e95986576aadc65dbea7ae6c/transformed/sqlite-framework-2.1.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.sqlite:sqlite:2.1.0@aar"
+      jars="/home/shubham/.gradle/caches/transforms-3/9cd6fa6cb5578dd32d2ad362d5f2c9d7/transformed/sqlite-2.1.0/jars/classes.jar"
+      resolved="androidx.sqlite:sqlite:2.1.0"
+      folder="/home/shubham/.gradle/caches/transforms-3/9cd6fa6cb5578dd32d2ad362d5f2c9d7/transformed/sqlite-2.1.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.room:room-common:2.2.5@jar"
+      jars="/home/shubham/.gradle/caches/modules-2/files-2.1/androidx.room/room-common/2.2.5/f5e3b73a0c2ab5e276e26868e4ce3542baede207/room-common-2.2.5.jar"
+      resolved="androidx.room:room-common:2.2.5"/>
+  <library
+      name="com.google.guava:guava:31.1-android@jar"
+      jars="/home/shubham/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/31.1-android/9222c47cc3ae890f07f7c961bbb3cb69050fe4aa/guava-31.1-android.jar"
+      resolved="com.google.guava:guava:31.1-android"/>
+  <library
+      name="com.google.guava:failureaccess:1.0.1@jar"
+      jars="/home/shubham/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.1/1dcf1de382a0bf95a3d8b0849546c88bac1292c9/failureaccess-1.0.1.jar"
+      resolved="com.google.guava:failureaccess:1.0.1"/>
+  <library
+      name="com.google.code.findbugs:jsr305:3.0.2@jar"
+      jars="/home/shubham/.gradle/caches/modules-2/files-2.1/com.google.code.findbugs/jsr305/3.0.2/25ea2e8b0c338a877313bd4672d3fe056ea78f0d/jsr305-3.0.2.jar"
+      resolved="com.google.code.findbugs:jsr305:3.0.2"/>
+  <library
+      name="org.checkerframework:checker-qual:3.12.0@jar"
+      jars="/home/shubham/.gradle/caches/modules-2/files-2.1/org.checkerframework/checker-qual/3.12.0/d5692f0526415fcc6de94bb5bfbd3afd9dd3b3e5/checker-qual-3.12.0.jar"
+      resolved="org.checkerframework:checker-qual:3.12.0"/>
+  <library
+      name="com.google.errorprone:error_prone_annotations:2.11.0@jar"
+      jars="/home/shubham/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.11.0/c5a0ace696d3f8b1c1d8cc036d8c03cc0cbe6b69/error_prone_annotations-2.11.0.jar"
+      resolved="com.google.errorprone:error_prone_annotations:2.11.0"/>
+  <library
+      name="com.google.j2objc:j2objc-annotations:1.3@jar"
+      jars="/home/shubham/.gradle/caches/modules-2/files-2.1/com.google.j2objc/j2objc-annotations/1.3/ba035118bc8bac37d7eff77700720999acd9986d/j2objc-annotations-1.3.jar"
+      resolved="com.google.j2objc:j2objc-annotations:1.3"/>
 </libraries>

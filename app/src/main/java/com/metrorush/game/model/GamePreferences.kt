@@ -31,10 +31,10 @@ object GamePreferences {
     var clearedLevels = mutableStateOf<Set<Int>>(emptySet())
         private set
 
-    var metroCoins = mutableIntStateOf(1420)
+    var metroCoins = mutableIntStateOf(0)
         private set
 
-    var transitTokens = mutableIntStateOf(3)
+    var transitTokens = mutableIntStateOf(0)
         private set
 
     var tickets = mutableIntStateOf(5)
@@ -81,8 +81,8 @@ object GamePreferences {
     private fun loadFromPrefs() {
         val p = prefs ?: return
         highestUnlockedLevel.intValue = p.getInt(KEY_HIGHEST_UNLOCKED, 7)
-        metroCoins.intValue = p.getInt(KEY_METRO_COINS, 1420)
-        transitTokens.intValue = p.getInt(KEY_TRANSIT_TOKENS, 3)
+        metroCoins.intValue = p.getInt(KEY_METRO_COINS, 0)
+        transitTokens.intValue = p.getInt(KEY_TRANSIT_TOKENS, 0)
         tickets.intValue = p.getInt(KEY_TICKETS, 5)
         equippedTrain.value = p.getString(KEY_EQUIPPED_TRAIN, "cobalt") ?: "cobalt"
 
@@ -141,6 +141,63 @@ object GamePreferences {
 
     fun isLevelUnlocked(levelId: Int): Boolean = levelId <= highestUnlockedLevel.intValue
 
+    const val SOLUTION_ANIMATION_COST = 250
+    const val INSTANT_CLEAR_COST = 500
+    const val BOOSTER_SWAP_TOKEN_COST = 1
+    const val BOOSTER_EXPRESS_COIN_COST = 150
+    const val BOOSTER_MOVES_COIN_COST = 100
+    const val MAX_BOOSTERS_PER_MATCH = 4
+
+    fun canAffordSwapBooster(): Boolean = transitTokens.intValue >= BOOSTER_SWAP_TOKEN_COST
+
+    fun payForSwapBooster(): Boolean {
+        if (transitTokens.intValue < BOOSTER_SWAP_TOKEN_COST) return false
+        transitTokens.intValue -= BOOSTER_SWAP_TOKEN_COST
+        saveToPrefs()
+        saveToPersistentBackup()
+        return true
+    }
+
+    fun canAffordExpressBooster(): Boolean = metroCoins.intValue >= BOOSTER_EXPRESS_COIN_COST
+
+    fun payForExpressBooster(): Boolean {
+        if (metroCoins.intValue < BOOSTER_EXPRESS_COIN_COST) return false
+        metroCoins.intValue -= BOOSTER_EXPRESS_COIN_COST
+        saveToPrefs()
+        saveToPersistentBackup()
+        return true
+    }
+
+    fun canAffordMovesBooster(): Boolean = metroCoins.intValue >= BOOSTER_MOVES_COIN_COST
+
+    fun payForMovesBooster(): Boolean {
+        if (metroCoins.intValue < BOOSTER_MOVES_COIN_COST) return false
+        metroCoins.intValue -= BOOSTER_MOVES_COIN_COST
+        saveToPrefs()
+        saveToPersistentBackup()
+        return true
+    }
+
+    fun canAffordSolutionAnimation(): Boolean = metroCoins.intValue >= SOLUTION_ANIMATION_COST
+
+    fun canAffordInstantClear(): Boolean = metroCoins.intValue >= INSTANT_CLEAR_COST
+
+    fun payForSolutionAnimation(): Boolean {
+        if (metroCoins.intValue < SOLUTION_ANIMATION_COST) return false
+        metroCoins.intValue -= SOLUTION_ANIMATION_COST
+        saveToPrefs()
+        saveToPersistentBackup()
+        return true
+    }
+
+    fun payForInstantClear(): Boolean {
+        if (metroCoins.intValue < INSTANT_CLEAR_COST) return false
+        metroCoins.intValue -= INSTANT_CLEAR_COST
+        saveToPrefs()
+        saveToPersistentBackup()
+        return true
+    }
+
     fun getCurrentActiveLevel(): Int {
         for (lvl in FIRST_LEVEL..MAX_LEVEL) {
             if (isLevelUnlocked(lvl) && !isLevelCleared(lvl)) {
@@ -157,6 +214,8 @@ object GamePreferences {
     fun getStartingBonusMoves(): Int = (getUpgradeLevel("signal_tower") - 1)
 
     fun getCoinMultiplier(): Float = 1.0f + (getUpgradeLevel("turnstiles") - 1) * 0.15f
+
+    fun getClockBonusTime(): Int = (getUpgradeLevel("concourse_clock") - 1) * 5
 
     fun getStationUpgrades(): List<StationUpgradeInfo> {
         // Read version to ensure recomposition
@@ -183,7 +242,7 @@ object GamePreferences {
             createUpgradeInfo(
                 id = "concourse_clock",
                 name = "Grand Concourse Clock",
-                basePerk = "+25% commuter satisfaction score on line completion",
+                basePerk = "+5s extra countdown time on all Rush Hour lines",
                 baseCost = 350,
                 costMult = 1.5f,
                 maxLevel = 5
@@ -254,7 +313,7 @@ object GamePreferences {
             TrainInfo(
                 id = "cobalt",
                 name = "Cobalt Express",
-                perk = "+2 bonus starting moves on Blue Line routes",
+                perk = "Standard Fleet Engine (Balanced baseline)",
                 color = com.metrorush.game.ui.theme.LineCobalt,
                 tokenCost = 0,
                 isUnlocked = true,
@@ -263,7 +322,7 @@ object GamePreferences {
             TrainInfo(
                 id = "orange",
                 name = "Orange Sprinter",
-                perk = "+2 bonus starting moves on Orange Line routes",
+                perk = "+2 bonus starting moves on all district lines",
                 color = com.metrorush.game.ui.theme.LineTangerine,
                 tokenCost = 2,
                 isUnlocked = "orange" in unlocked,
@@ -272,7 +331,7 @@ object GamePreferences {
             TrainInfo(
                 id = "emerald",
                 name = "Emerald Eco-Tram",
-                perk = "+2 bonus starting moves on Green Line routes",
+                perk = "+3 bonus starting moves & +20% Metro Coins",
                 color = com.metrorush.game.ui.theme.LineEmerald,
                 tokenCost = 3,
                 isUnlocked = "emerald" in unlocked,
@@ -281,13 +340,26 @@ object GamePreferences {
             TrainInfo(
                 id = "golden",
                 name = "Golden Metro Master",
-                perk = "+1 extra move and +25% Metro Coins on all routes",
+                perk = "+4 bonus starting moves & +40% Metro Coins",
                 color = androidx.compose.ui.graphics.Color(0xFFD97706),
                 tokenCost = 5,
                 isUnlocked = "golden" in unlocked,
                 isEquipped = equipped == "golden"
+            ),
+            TrainInfo(
+                id = "crimson",
+                name = "Crimson Bullet",
+                perk = "+5 bonus starting moves & +15s on Rush timers",
+                color = com.metrorush.game.ui.theme.LineCrimson,
+                tokenCost = 8,
+                isUnlocked = "crimson" in unlocked,
+                isEquipped = equipped == "crimson"
             )
         )
+    }
+
+    fun getEquippedTrainInfo(): TrainInfo {
+        return getTrains().firstOrNull { it.isEquipped } ?: getTrains().first()
     }
 
     fun unlockTrain(id: String): Boolean {
@@ -311,18 +383,32 @@ object GamePreferences {
         return true
     }
 
-    fun getTrainBonusMoves(quotaBlue: Int, quotaOrange: Int, quotaGreen: Int): Int {
+    @Suppress("UNUSED_PARAMETER")
+    fun getTrainBonusMoves(quotaBlue: Int = 0, quotaOrange: Int = 0, quotaGreen: Int = 0): Int {
         return when (equippedTrain.value) {
-            "cobalt" -> if (quotaBlue > 0) 2 else 0
-            "orange" -> if (quotaOrange > 0) 2 else 0
-            "emerald" -> if (quotaGreen > 0) 2 else 0
-            "golden" -> 1
+            "cobalt" -> 0
+            "orange" -> 2
+            "emerald" -> 3
+            "golden" -> 4
+            "crimson" -> 5
             else -> 0
         }
     }
 
     fun getTrainCoinBonus(): Float {
-        return if (equippedTrain.value == "golden") 1.25f else 1.0f
+        return when (equippedTrain.value) {
+            "emerald" -> 1.20f
+            "golden" -> 1.40f
+            "crimson" -> 1.25f
+            else -> 1.0f
+        }
+    }
+
+    fun getTrainTimeBonus(): Int {
+        return when (equippedTrain.value) {
+            "crimson" -> 15
+            else -> 0
+        }
     }
 
     // --- Persistent Backup (survives app uninstall & reinstall) ---
@@ -423,8 +509,8 @@ object GamePreferences {
     fun resetProgress() {
         clearedLevels.value = emptySet()
         highestUnlockedLevel.intValue = 7
-        metroCoins.intValue = 1420
-        transitTokens.intValue = 3
+        metroCoins.intValue = 0
+        transitTokens.intValue = 0
         tickets.intValue = 5
         maxTickets.intValue = 5
         equippedTrain.value = "cobalt"

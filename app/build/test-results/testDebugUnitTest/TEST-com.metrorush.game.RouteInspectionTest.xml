@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.metrorush.game.RouteInspectionTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-16T08:28:37" hostname="shubham-Precision-7730" time="0.02">
+  <properties/>
+  <testcase name="testColoredTilesInAllLevels" classname="com.metrorush.game.RouteInspectionTest" time="0.02"/>
+  <system-out><![CDATA[Level 7 (5x5=25 tiles, timer=0s) colors: Blue=5, Orange=5, Green=3
+Level 8 (5x5=25 tiles, timer=0s) colors: Blue=3, Orange=4, Green=4
+Level 9 (5x5=25 tiles, timer=0s) colors: Blue=6, Orange=7, Green=3
+Level 10 (5x5=25 tiles, timer=0s) colors: Blue=5, Orange=5, Green=4
+Level 11 (5x5=25 tiles, timer=0s) colors: Blue=7, Orange=7, Green=3
+Level 12 (5x5=25 tiles, timer=0s) colors: Blue=7, Orange=7, Green=3
+Level 13 (5x5=25 tiles, timer=0s) colors: Blue=6, Orange=6, Green=7
+Level 14 (5x5=25 tiles, timer=0s) colors: Blue=7, Orange=7, Green=3
+Level 15 (5x5=25 tiles, timer=0s) colors: Blue=7, Orange=7, Green=3
+Level 16 (5x5=25 tiles, timer=0s) colors: Blue=6, Orange=7, Green=3
+Level 17 (5x6=30 tiles, timer=0s) colors: Blue=8, Orange=7, Green=3
+Level 18 (5x6=30 tiles, timer=0s) colors: Blue=7, Orange=6, Green=2
+Level 19 (5x6=30 tiles, timer=0s) colors: Blue=6, Orange=6, Green=4
+Level 20 (5x6=30 tiles, timer=0s) colors: Blue=7, Orange=7, Green=4
+Level 21 (5x6=30 tiles, timer=0s) colors: Blue=7, Orange=7, Green=4
+Level 22 (5x7=35 tiles, timer=0s) colors: Blue=9, Orange=8, Green=3
+Level 23 (5x7=35 tiles, timer=0s) colors: Blue=7, Orange=6, Green=2
+Level 24 (5x7=35 tiles, timer=0s) colors: Blue=9, Orange=9, Green=5
+Level 25 (5x7=35 tiles, timer=0s) colors: Blue=7, Orange=7, Green=6
+Level 26 (5x7=35 tiles, timer=0s) colors: Blue=7, Orange=7, Green=4
+Level 27 (5x7=35 tiles, timer=75s) colors: Blue=7, Orange=10, Green=9
+Level 28 (5x7=35 tiles, timer=70s) colors: Blue=5, Orange=4, Green=7
+Level 29 (5x7=35 tiles, timer=65s) colors: Blue=9, Orange=10, Green=7
+Level 30 (5x7=35 tiles, timer=60s) colors: Blue=11, Orange=8, Green=7
+Level 31 (5x7=35 tiles, timer=55s) colors: Blue=7, Orange=11, Green=9
+Level 32 (6x7=42 tiles, timer=60s) colors: Blue=13, Orange=10, Green=8
+Level 33 (6x7=42 tiles, timer=55s) colors: Blue=12, Orange=7, Green=8
+Level 34 (6x7=42 tiles, timer=50s) colors: Blue=13, Orange=13, Green=6
+Level 35 (6x7=42 tiles, timer=45s) colors: Blue=8, Orange=13, Green=9
+Level 36 (6x7=42 tiles, timer=40s) colors: Blue=12, Orange=10, Green=12
+Level 37 (7x7=49 tiles, timer=0s) colors: Blue=16, Orange=12, Green=9
+Level 38 (7x7=49 tiles, timer=0s) colors: Blue=13, Orange=14, Green=11
+Level 39 (7x7=49 tiles, timer=0s) colors: Blue=13, Orange=13, Green=6
+Level 40 (7x7=49 tiles, timer=0s) colors: Blue=9, Orange=11, Green=11
+Level 41 (7x7=49 tiles, timer=0s) colors: Blue=15, Orange=15, Green=7
+Level 42 (7x7=49 tiles, timer=75s) colors: Blue=16, Orange=12, Green=7
+Level 43 (7x7=49 tiles, timer=70s) colors: Blue=11, Orange=13, Green=8
+Level 44 (7x7=49 tiles, timer=65s) colors: Blue=13, Orange=15, Green=7
+Level 45 (7x7=49 tiles, timer=60s) colors: Blue=13, Orange=9, Green=7
+Level 46 (7x7=49 tiles, timer=50s) colors: Blue=14, Orange=12, Green=6
+Level 47 (7x7=49 tiles, timer=50s) colors: Blue=16, Orange=12, Green=6
+Level 48 (7x7=49 tiles, timer=45s) colors: Blue=10, Orange=12, Green=8
+Level 49 (7x7=49 tiles, timer=40s) colors: Blue=13, Orange=13, Green=6
+Level 50 (7x7=49 tiles, timer=35s) colors: Blue=15, Orange=15, Green=7
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

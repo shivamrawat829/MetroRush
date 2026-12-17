@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.metrorush.game.app-mergeReleaseResources-45:/values-v16/values-v16.xml",
+            "outputFile": "com.metrorush.game.app-mergeReleaseResources-52:/values-v16/values-v16.xml",
             "map": [
                 {
                     "source": "/home/shubham/.gradle/caches/transforms-3/7bea8d59be241ff316216cc67a3e1f36/transformed/core-1.12.0/res/values-v16/values-v16.xml",

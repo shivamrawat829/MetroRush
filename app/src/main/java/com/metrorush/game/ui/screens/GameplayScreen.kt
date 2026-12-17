@@ -1,5 +1,7 @@
 package com.metrorush.game.ui.screens
 
+import android.app.Activity
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -9,24 +11,32 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.FastForward
 import androidx.compose.material.icons.filled.Groups
+import androidx.compose.material.icons.filled.MonetizationOn
+import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.automirrored.filled.VolumeOff
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import com.metrorush.game.ads.AdManager
 import com.metrorush.game.audio.MetroAudioManager
 import com.metrorush.game.model.GamePreferences
+import com.metrorush.game.playgames.PlayGamesManager
+import com.metrorush.game.playgames.findActivity
 import com.metrorush.game.ui.components.TileView
 import com.metrorush.game.ui.theme.*
 import com.metrorush.game.viewmodel.GameViewModel
@@ -36,6 +46,15 @@ fun GameplayScreen(viewModel: GameViewModel, onBack: () -> Unit) {
     val level = viewModel.currentLevel.value ?: return
     val grid = viewModel.gridState.value
     val moves = viewModel.remainingMoves.value
+    val context = LocalContext.current
+
+    LaunchedEffect(viewModel.isVictory.value) {
+        if (viewModel.isVictory.value) {
+            context.findActivity()?.let { act ->
+                PlayGamesManager.syncScores(act)
+            }
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -101,6 +120,27 @@ fun GameplayScreen(viewModel: GameViewModel, onBack: () -> Unit) {
                     fontWeight = FontWeight.SemiBold,
                     color = OnSurfaceVariant
                 )
+
+                val trainBonus = viewModel.trainBonusMoves.intValue
+                val stationBonus = viewModel.stationBonusMoves.intValue
+                if (trainBonus > 0 || stationBonus > 0) {
+                    val perkColor = GamePreferences.getEquippedTrainInfo().color
+                    Row(
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .background(perkColor.copy(alpha = 0.15f))
+                            .padding(horizontal = 6.dp, vertical = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(2.dp)
+                    ) {
+                        Text(
+                            text = "+${trainBonus + stationBonus}",
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = perkColor
+                        )
+                    }
+                }
             }
 
             // Delivered Commuters, Rush Timer & Sound Toggle Pill Group
@@ -251,22 +291,27 @@ fun GameplayScreen(viewModel: GameViewModel, onBack: () -> Unit) {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = if (viewModel.isSwapModeActive.value) "Tap 2 tiles to swap positions" else "Tap track tile to rotate 90°",
+                        text = if (viewModel.isAutoSolving.value)
+                            "⚡ Dispatcher auto-solving route solution..."
+                        else if (viewModel.isSwapModeActive.value)
+                            "Tap 2 tiles to swap positions"
+                        else
+                            "Tap track tile to rotate 90°",
                         fontSize = 11.sp,
-                        fontWeight = if (viewModel.isSwapModeActive.value) FontWeight.Bold else FontWeight.Normal,
-                        color = if (viewModel.isSwapModeActive.value) PrimaryBlue else OnSurfaceVariant
+                        fontWeight = if (viewModel.isSwapModeActive.value || viewModel.isAutoSolving.value) FontWeight.Bold else FontWeight.Normal,
+                        color = if (viewModel.isAutoSolving.value) LineTangerine else if (viewModel.isSwapModeActive.value) PrimaryBlue else OnSurfaceVariant
                     )
                     Row(
                         modifier = Modifier
                             .height(24.dp)
                             .clip(CircleShape)
-                            .background(if (moves <= 3) LineCrimson else SuccessGreen)
+                            .background(if (viewModel.isAutoSolving.value) LineTangerine else if (moves <= 3) LineCrimson else SuccessGreen)
                             .padding(horizontal = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Text(
-                            text = if (moves <= 3) "● Rush!" else "● On Time",
+                            text = if (viewModel.isAutoSolving.value) "● Solving" else if (moves <= 3) "● Rush!" else "● On Time",
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color.White
@@ -342,6 +387,11 @@ fun GameplayScreen(viewModel: GameViewModel, onBack: () -> Unit) {
                 Triple("Express", Icons.Default.FastForward, false),
                 Triple("+5 Moves", Icons.Default.Add, false)
             )
+            val boosterCosts = listOf(
+                "${GamePreferences.BOOSTER_SWAP_TOKEN_COST} Token",
+                "${GamePreferences.BOOSTER_EXPRESS_COIN_COST} $",
+                "${GamePreferences.BOOSTER_MOVES_COIN_COST} $"
+            )
 
             boosters.forEachIndexed { idx, (label, icon, active) ->
                 val bgCol = if (active) LineCobalt else SurfaceLowest
@@ -355,10 +405,21 @@ fun GameplayScreen(viewModel: GameViewModel, onBack: () -> Unit) {
                         .background(bgCol)
                         .border(1.dp, if (active) Color.Transparent else OutlineVariant, RoundedCornerShape(12.dp))
                         .clickable {
-                            when (idx) {
+                            val ok = when (idx) {
                                 0 -> viewModel.toggleSwapMode()
                                 1 -> viewModel.useExpressBooster()
-                                2 -> viewModel.addMoves(5)
+                                else -> viewModel.addMoves(5)
+                            }
+                            if (!ok) {
+                                val msg = if (!viewModel.canUseBoosterQuota()) {
+                                    "Booster limit reached (${GamePreferences.MAX_BOOSTERS_PER_MATCH} per match)"
+                                } else when (idx) {
+                                    0 -> "Need ${GamePreferences.BOOSTER_SWAP_TOKEN_COST} Transit Token to swap"
+                                    1 -> if (GamePreferences.canAffordExpressBooster()) "All tiles are already aligned"
+                                         else "Need ${GamePreferences.BOOSTER_EXPRESS_COIN_COST} Metro Coins to use Express"
+                                    else -> "Need ${GamePreferences.BOOSTER_MOVES_COIN_COST} Metro Coins for +5 Moves"
+                                }
+                                Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
                             }
                         }
                         .padding(horizontal = 8.dp),
@@ -372,7 +433,10 @@ fun GameplayScreen(viewModel: GameViewModel, onBack: () -> Unit) {
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(text = label, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = txtCol)
+                    Column {
+                        Text(text = label, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = txtCol)
+                        Text(text = boosterCosts[idx], fontSize = 9.sp, color = txtCol.copy(alpha = 0.7f))
+                    }
                 }
             }
         }
@@ -385,11 +449,18 @@ fun GameplayScreen(viewModel: GameViewModel, onBack: () -> Unit) {
             title = { Text("Line Cleared!", fontWeight = FontWeight.Bold, color = SuccessGreen) },
             text = { Text("All transit routes successfully connected to destination flags!") },
             confirmButton = {
+                val act = context.findActivity()
                 if (level.lineId < GamePreferences.MAX_LEVEL) {
                     Button(
                         onClick = {
                             MetroAudioManager.playTap()
-                            viewModel.loadLevel(level.lineId + 1)
+                            if (act != null) {
+                                AdManager.onLevelCleared(act) {
+                                    viewModel.loadLevel(level.lineId + 1)
+                                }
+                            } else {
+                                viewModel.loadLevel(level.lineId + 1)
+                            }
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = PrimaryBlue)
                     ) {
@@ -398,16 +469,29 @@ fun GameplayScreen(viewModel: GameViewModel, onBack: () -> Unit) {
                 } else {
                     Button(onClick = {
                         MetroAudioManager.playTap()
-                        onBack()
+                        if (act != null) {
+                            AdManager.onLevelCleared(act) {
+                                onBack()
+                            }
+                        } else {
+                            onBack()
+                        }
                     }) {
                         Text("Return to Hub")
                     }
                 }
             },
             dismissButton = {
+                val act = context.findActivity()
                 OutlinedButton(onClick = {
                     MetroAudioManager.playTap()
-                    onBack()
+                    if (act != null) {
+                        AdManager.onLevelCleared(act) {
+                            onBack()
+                        }
+                    } else {
+                        onBack()
+                    }
                 }) {
                     Text("Map Hub")
                 }
@@ -416,24 +500,126 @@ fun GameplayScreen(viewModel: GameViewModel, onBack: () -> Unit) {
     }
 
     // Game Over Dialog
-    if (viewModel.isGameOver.value && !viewModel.isVictory.value) {
+    if (viewModel.isGameOver.value && !viewModel.isVictory.value && !viewModel.isAutoSolving.value) {
         val isTimedOut = level.timeLimitSeconds > 0 && viewModel.remainingTimeSeconds.intValue <= 0
+        val coins = GamePreferences.metroCoins.intValue
+        val canAffordSolution = GamePreferences.canAffordSolutionAnimation()
+        val canAffordInstant = GamePreferences.canAffordInstantClear()
+
         AlertDialog(
             onDismissRequest = {},
             title = {
-                Text(
-                    text = if (isTimedOut) "Time's Up!" else "Out of Moves",
-                    fontWeight = FontWeight.Bold,
-                    color = LineCrimson
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = null,
+                        tint = LineCrimson
+                    )
+                    Text(
+                        text = if (isTimedOut) "Time's Up!" else "Out of Moves",
+                        fontWeight = FontWeight.Bold,
+                        color = LineCrimson
+                    )
+                }
             },
             text = {
-                Text(
-                    text = if (isTimedOut)
-                        "Train departure schedule expired before all transit lines were connected!"
-                    else
-                        "You ran out of moves before completing the district route."
-                )
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(
+                        text = if (isTimedOut)
+                            "Train departure schedule expired before all transit lines were connected!"
+                        else
+                            "You ran out of moves before completing the district route."
+                    )
+
+                    // Metro Coins Balance Pill
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(SurfaceLow)
+                            .border(1.dp, OutlineVariant, RoundedCornerShape(8.dp))
+                            .padding(horizontal = 10.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.MonetizationOn,
+                            contentDescription = null,
+                            tint = LineTangerine,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Text(
+                            text = "Balance: $coins Metro Coins ($)",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = OnSurface
+                        )
+                    }
+
+                    HorizontalDivider(color = OutlineVariant)
+
+                    Text(
+                        text = "Dispatcher Assistance:",
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = OnSurfaceVariant
+                    )
+
+                    // Priority 1: Watch Solution Animation
+                    Button(
+                        onClick = {
+                            if (GamePreferences.payForSolutionAnimation()) {
+                                MetroAudioManager.playBooster()
+                                viewModel.solveLevelWithAnimation()
+                            }
+                        },
+                        enabled = canAffordSolution,
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = PrimaryBlue,
+                            disabledContainerColor = SurfaceLow
+                        )
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.PlayCircle,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "Watch Solution (-$${GamePreferences.SOLUTION_ANIMATION_COST})",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 12.sp
+                        )
+                    }
+
+                    // Priority 2: Auto-Complete Level
+                    OutlinedButton(
+                        onClick = {
+                            if (GamePreferences.payForInstantClear()) {
+                                MetroAudioManager.playBooster()
+                                viewModel.instantCompleteLevel()
+                            }
+                        },
+                        enabled = canAffordInstant,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.CheckCircle,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "Instant Complete (-$${GamePreferences.INSTANT_CLEAR_COST})",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 12.sp
+                        )
+                    }
+                }
             },
             confirmButton = {
                 Button(onClick = {

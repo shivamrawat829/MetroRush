@@ -120,7 +120,7 @@ fun TopHUD() {
                     .border(1.dp, OutlineVariant, CircleShape)
                     .clickable {
                         MetroAudioManager.playTap()
-                        (context as? Activity)?.let { PlayGamesManager.showLeaderboards(it) }
+                        PlayGamesManager.showLeaderboards(context)
                     },
                 contentAlignment = Alignment.Center
             ) {

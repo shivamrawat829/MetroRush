@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.metrorush.game.app-mergeReleaseResources-52:/values-v23/values-v23.xml",
+            "map": [
+                {
+                    "source": "/home/shubham/.gradle/caches/transforms-3/c6de9191c893fd941d0fee3c515d7dae/transformed/work-runtime-2.7.0/res/values-v23/values-v23.xml",
+                    "from": {
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,121",
+                        "endColumns": "65,62",
+                        "endOffsets": "116,179"
+                    }
+                }
+            ]
+        }
+    ]
+}

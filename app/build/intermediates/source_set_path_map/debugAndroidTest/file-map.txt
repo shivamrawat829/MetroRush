@@ -1,0 +1,4 @@
+com.metrorush.game.test.app-androidTest-0 /home/shubham/Desktop/MetroRushAndroidGame/app/build/generated/res/resValues/androidTest/debug
+com.metrorush.game.test.app-mergeDebugAndroidTestResources-1 /home/shubham/Desktop/MetroRushAndroidGame/app/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/merged.dir
+com.metrorush.game.test.app-mergeDebugAndroidTestResources-2 /home/shubham/Desktop/MetroRushAndroidGame/app/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/stripped.dir
+com.metrorush.game.test.app-merged_res-3 /home/shubham/Desktop/MetroRushAndroidGame/app/build/intermediates/merged_res/debugAndroidTest

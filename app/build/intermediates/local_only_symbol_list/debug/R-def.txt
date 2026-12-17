@@ -1,0 +1,22 @@
+R_DEF: Internal format may change without notice
+local
+drawable ic_launcher_background
+drawable ic_launcher_foreground
+mipmap ic_launcher
+mipmap ic_launcher_round
+raw music_ambient
+raw sfx_booster
+raw sfx_click
+raw sfx_connect
+raw sfx_tap
+raw sfx_victory
+raw sfx_whistle
+string admob_app_id
+string admob_interstitial_video_ad_unit_id
+string app_name
+string game_services_project_id
+string leaderboard_commuters
+string leaderboard_stars
+style Theme.MetroRush
+xml backup_rules
+xml data_extraction_rules

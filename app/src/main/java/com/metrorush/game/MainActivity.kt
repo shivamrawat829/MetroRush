@@ -9,6 +9,7 @@ import androidx.activity.viewModels
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
+import com.metrorush.game.ads.AdManager
 import com.metrorush.game.audio.MetroAudioManager
 import com.metrorush.game.model.GamePreferences
 import com.metrorush.game.playgames.PlayGamesManager
@@ -26,6 +27,7 @@ class MainActivity : ComponentActivity() {
         MetroAudioManager.init(this)
         GamePreferences.init(this)
         PlayGamesManager.init(this)
+        AdManager.init(this)
 
         setContent {
             MetroRushTheme {
